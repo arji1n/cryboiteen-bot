@@ -1,5 +1,7 @@
 # CRYBOITEEN
 
+**Türkçe:** bütün özellikler ve komutlar için [README.tr.md](README.tr.md)
+
 A Discord bot that runs a community: introductions, profiles, role panels, collaborations, events, a music hub, levels,
 polls, giveaways, tickets, moderation and statistics. It speaks Turkish and English, and each member picks their own.
 
@@ -29,15 +31,15 @@ Each can be switched off with `/config modules`.
 
 | Module | What members get |
 | --- | --- |
-| Community | `/profile`, `/introduce`, `/directory`, role panels, welcome and verification |
+| Community | `/profile`, `/introduce`, `/directory`, role panels, welcome and leave messages, private welcome channels, verification |
 | Social | `/collab` listings and applications, `/connect`, `/block` |
 | Events | `/event` with RSVP, capacity, reminders and repeats |
 | Music | `/demo` with staff review, `/feedback`, showcase |
 | Engagement | `/level`, `/badge`, daily questions and weekly challenges |
-| Utility | `/poll`, `/giveaway`, `/remind`, `/suggest`, `/random`, `/announce`, `/server` |
+| Utility | `/poll`, `/giveaway`, `/remind`, `/suggest`, `/random`, `/announce`, `/server`, button panels with `/panel` |
 | Tickets | `/ticket` private channels with transcripts |
-| Moderation | `/mod`, reports, appeals, automoderation, raid alerts |
-| Analytics | `/stats` |
+| Moderation | `/mod`, `/purge`, reports, appeals, automoderation, raid alerts |
+| Analytics | `/stats`, and `/stats pending` for what staff still have to do |
 
 Members control their own data with `/preferences` and `/privacy` (export and delete).
 

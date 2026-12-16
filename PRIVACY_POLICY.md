@@ -21,7 +21,8 @@ Bu politika, CRYBOITEEN Discord botunun ("bot") hangi verileri neden işlediğin
 
 - **Kimlikler:** Discord kullanıcı, sunucu, kanal, rol ve mesaj kimlikleri (ID).
 - **Üyelik bilgileri:** görünen adın, rollerin, sunucuya katılma ve ayrılma olayların, hesabının açılış tarihi. Bunlar
-  karşılama, doğrulama, yetki kontrolü ve istatistik için kullanılır.
+  karşılama, doğrulama, yetki kontrolü ve istatistik için kullanılır. Sunucu açtıysa katıldığın ve ayrıldığın,
+  kullanıcı adınla birlikte sunucudaki bir kanalda duyurulur.
 - **Mesajlar:** Bot, bulunduğu kanallardaki yeni ve düzenlenen mesajları okuyabilir. Ayrıntılar 2. bölümdedir.
 
 ### Senin verdiklerin
@@ -29,6 +30,7 @@ Bu politika, CRYBOITEEN Discord botunun ("bot") hangi verileri neden işlediğin
 | Özellik | Saklanan veri |
 | --- | --- |
 | Profil ve tanıtım | Görünen ad, biyografi, ilgi alanları, hobiler, beceriler, görünürlük tercihi, tanıtım cevapların |
+| Yeni gelenlerle tanışma | Sana nasıl seslenileceği, ilgi alanların, uğraşların, burada ne aradığın, sunucunun eklediği soruların cevapları ve hangi soruda kaldığın |
 | Tercihler | Dil, saat dilimi, kapattığın bildirimler |
 | Bağlantılar | Bağlantı isteklerin, bağlantıların ve engellediğin kişiler |
 | İş birlikleri | İlanların, yazdığın konum, başvuruların ve mesajları |
@@ -37,6 +39,9 @@ Bu politika, CRYBOITEEN Discord botunun ("bot") hangi verileri neden işlediğin
 | Anket ve çekiliş | Oyların ve katılımların |
 | Diğer | Hatırlatıcıların, önerilerin, öneri oyların, rol panelinden seçtiğin roller |
 | Destek talepleri | Konu, kategori, mesajların kime ait olduğu, zamanı ve ek sayısı |
+
+Tanışma sorularının çoğunu geçebilirsin. Bitirince cevapların profiline eklenir. Sorular sana özel bir kanalda sorulur; bu
+kanalı sunucu yetkilileri de görebilir ve kanal tanışma bitince silinir.
 
 Yüklediğin demo dosyaları bizim veritabanımızda değil, sunucunun Discord'daki inceleme kanalında durur.
 
@@ -68,6 +73,9 @@ kopyalandığı iki durum vardır:
 2. **Destek talebi dökümü:** Talep kapanınca yazışmanın dökümü sunucunun özel kayıt kanalına gönderilebilir. Talebe bakan
    yetkililer de döküm alabilir.
 
+Bir sunucu yöneticisi `/purge` ile bir üyenin o sunucudaki mesajlarını topluca silebilir. Bot bunun için kanal geçmişini
+okur, ama mesaj metnini kaydetmez. Yalnızca işlemi kimin, kime, neden yaptığını ve kaç mesaj bulunup silindiğini tutar.
+
 Otomatik moderasyon mesaj silebilir, ama kendi başına kimseyi cezalandırmaz. Sunucu yöneticileri isterse, yetkililerin
 verdiği uyarılar belirli bir sayıya ulaştığında otomatik işlem uygulanmasını açabilir. Moderasyon işlemleriyle ilgili
 bildirimdeki düğmeyle itiraz edebilirsin; sunucu itirazları kapatmışsa bu düğme görünmez.
@@ -85,7 +93,7 @@ yayınlamak gibi isteğe bağlı konularda verdiğin izindir.
 ## 4. Verileri kimler görebilir?
 
 - **Sunucu üyeleri:** Herkese açık profilin, ilanların, tanıtımın, etkinlik katılımın, seviyen ve yayınlanan içeriklerin.
-  Profiller başlangıçta sunucuya açıktır; `/profile edit` ile değiştirebilirsin.
+  Profiller başlangıçta sunucuya açıktır; `/profile privacy` ile değiştirebilirsin.
 - **Gizli olmayan anketler:** Kimin neye oy verdiği görülebilir.
 - **Çekilişler:** Sonucun doğrulanabilmesi için çekiliş sonrası dosyada katılımcıların kullanıcı kimlikleri yer alır ve
   üyeler bu dosyayı alabilir.
@@ -107,6 +115,8 @@ kimin bildirdiği veri dosyanda gösterilmez.
 | Mesaj metni | Veritabanında saklanmaz |
 | Gönderilmiş bildirimler, tamamlanmış görevler | Yaklaşık 30 gün |
 | Kişi bazında günlük aktiflik | 35 gün |
+| Yarım kalan tanışma cevapları | Son hareketten sonra 14 gün (sunucu bunu 1 ile 90 gün arasında değiştirebilir) |
+| Toplu mesaj silme sayaçları | Yaklaşık 30 gün, moderasyon kaydı kalır |
 | Denetim kaydı | 365 gün |
 | Sonuçlanmış raporlar ve otomatik moderasyon kayıtları | Son güncellemeden sonra 365 gün |
 | Uyarılar, moderasyon işlemleri ve itirazlar | Bot sunucuda olduğu sürece |

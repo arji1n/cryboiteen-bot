@@ -69,7 +69,8 @@ Botu sunucunda kullanıyorsan:
 - ayarlardan, verdiğin yetkilerden ve yetkililerinin işlemlerinden sen sorumlusun,
 - üyelerine botun kullanıldığını ve [Gizlilik Politikası](PRIVACY_POLICY.md)'nı duyurmalısın,
 - rapor, destek talebi ve moderasyon bilgilerini gizli tutmalı, yalnızca topluluğu yönetmek için kullanmalısın,
-- inceleme ve kayıt kanallarını yalnızca yetkililere açık tutmalısın.
+- inceleme ve kayıt kanallarını yalnızca yetkililere açık tutmalısın,
+- `/purge` gibi geri alınamayan işlemleri dikkatli kullanmalısın. Silinen Discord mesajlarını geri getiremeyiz.
 
 ## 8. Moderasyon ve erişimin kesilmesi
 

@@ -1,0 +1,75 @@
+name: cryboiteen
+
+x-app: &app
+  build: .
+  image: cryboiteen:latest
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  logging: &logging
+    driver: json-file
+    options: { max-size: 10m, max-file: "5" }
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: cryboiteen
+      POSTGRES_DB: cryboiteen
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+    volumes: [db-data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD-SHELL, pg_isready -U cryboiteen -d cryboiteen]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+    restart: unless-stopped
+    stop_grace_period: 1m
+    logging: *logging
+    # No published port: only the containers of this project can reach the database.
+
+  # Brings the schema up to date, then exits. The bot starts only if this succeeded.
+  migrate:
+    <<: *app
+    command: [alembic, upgrade, head]
+    environment:
+      DATABASE_URL: &database postgresql://cryboiteen:${POSTGRES_PASSWORD}@db:5432/cryboiteen
+    depends_on:
+      db: { condition: service_healthy }
+    restart: "no"
+
+  bot:
+    <<: *app
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?set DISCORD_TOKEN in .env}
+      DATABASE_URL: *database
+      REDIS_URL: ${REDIS_URL:-}
+      DEFAULT_LANGUAGE: ${DEFAULT_LANGUAGE:-tr}
+      DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-Europe/Istanbul}
+      LOG_LEVEL: ${LOG_LEVEL:-INFO}
+      LOG_JSON: ${LOG_JSON:-true}
+      DEV_GUILD_ID: ${DEV_GUILD_ID:-}
+      AUDIT_RETENTION_DAYS: ${AUDIT_RETENTION_DAYS:-365}
+    depends_on:
+      db: { condition: service_healthy }
+      migrate: { condition: service_completed_successfully }
+    restart: unless-stopped
+    stop_grace_period: 40s # lets a running job finish and buffered statistics be written
+
+  # Optional: docker compose --profile redis up -d
+  redis:
+    image: redis:7-alpine
+    profiles: [redis]
+    command: [redis-server, --save, "", --appendonly, "no", --maxmemory, 64mb, --maxmemory-policy, volatile-ttl]
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    logging: *logging
+
+volumes:
+  db-data:
